@@ -76,12 +76,16 @@ Use `mise tasks` to list available tasks and
 | `lint` | Check formatting and run `go vet` and Staticcheck. |
 | `test-race` | Run tests with the race detector. |
 | `vulncheck` | Check dependencies for known vulnerabilities. |
-| `check` | Run lint and race tests. |
+| `licensecheck` | Check Go dependency licenses for all release targets. |
+| `check` | Run lint, race tests, and the dependency license check. |
 
 Staticcheck and govulncheck are declared in `go.mod`. The mise tasks run them
 with `go tool`. To update one, use `go get -tool package@version` with the
 package path from the `tool` directive and the chosen version. Then run
 `go mod tidy` and the repository checks.
+
+The current dependency license allowlist is Apache-2.0, BSD-3-Clause, and MIT.
+Other licenses are open for discussion.
 
 The race detector requires a supported platform and C compiler. The vulnerability
 check needs network access to download its tool and query the vulnerability

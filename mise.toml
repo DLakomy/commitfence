@@ -40,9 +40,22 @@ depends = ["fmt-check", "vet", "staticcheck"]
 description = "Check for reachable Go vulnerabilities"
 run = "go tool govulncheck ./..."
 
+[tasks.licensecheck]
+description = "Check Go dependency licenses for all release targets"
+tools = { "go:github.com/google/go-licenses/v2" = "2.0.1" }
+# Match the release targets in .github/workflows/ci.yml.
+run = '''
+set -eu
+for target in linux_amd64 linux_arm64 darwin_amd64 darwin_arm64 windows_amd64 windows_arm64; do
+    printf 'Checking Go dependency licenses for %s\n' "$target"
+    GOOS="${target%_*}" GOARCH="${target#*_}" CGO_ENABLED=0 \
+        go-licenses check --allowed_licenses=Apache-2.0,BSD-3-Clause,MIT --include_tests ./... tool
+done
+'''
+
 [tasks.check]
-description = "Run lint and race tests"
-depends = ["lint", "test-race"]
+description = "Run lint, race tests, and the dependency license check"
+depends = ["lint", "test-race", "licensecheck"]
 
 [tasks.build]
 description = "Build the CLI to bin/commitfence"

@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   quality:
-    name: Format, vet, Staticcheck, and race tests
+    name: Lint, race tests, and dependency licenses
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -32,7 +32,7 @@ jobs:
             ~/go/pkg/mod
             ~/.cache/go-build
           key: ${{ runner.os }}-${{ runner.arch }}-go-quality-${{ hashFiles('mise.toml', 'go.sum') }}
-      - name: Run lint and race tests
+      - name: Run lint, race tests, and the dependency license check
         run: mise run check
 
   release:
