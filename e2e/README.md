@@ -5,10 +5,11 @@ and bodies, cross-package calls, and transaction declarations for external
 routines whose source is unavailable.
 It needs no database and does not execute SQL.
 
-From the repository root:
+After [setting up mise](../CONTRIBUTING.md#local-setup), run these commands from
+the repository root:
 
 ```sh
-make build
+mise run build
 bin/commitfence check --config e2e/.commitfence.json
 ```
 
@@ -63,9 +64,11 @@ warnings, permission added to the entry specification, disabled declarations,
 and a missing externals file. Keep the checked-in entry specification unannotated
 so the initial warning case remains reproducible.
 
-Run just these tests, or include them in the full suite:
+The focused `go test` command assumes [mise is activated in your shell](https://mise.jdx.dev/shell-setup.html).
+[`mise run test`](https://mise.jdx.dev/cli/run.html) runs the full suite with or
+without shell activation.
 
 ```sh
 go test ./internal/cli -run '^TestEndToEndProject$' -v
-make test
+mise run test
 ```

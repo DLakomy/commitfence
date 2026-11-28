@@ -1,0 +1,49 @@
+[tools]
+go = "1.27.4"
+
+[tasks.test]
+description = "Run the Go test suite"
+run = "go test ./..."
+
+[tasks.test-race]
+description = "Run tests with the race detector"
+env = { CGO_ENABLED = "1" }
+run = "go test -race ./..."
+
+[tasks.fmt]
+description = "Format Go files"
+run = "gofmt -w ."
+
+[tasks.fmt-check]
+description = "Check formatting of Go files"
+run = '''
+files=$(gofmt -l .) || exit $?
+if [ -n "$files" ]; then
+    printf 'Run mise run fmt to format these files:\n%s\n' "$files"
+    exit 1
+fi
+'''
+
+[tasks.vet]
+description = "Run go vet"
+run = "go vet ./..."
+
+[tasks.staticcheck]
+description = "Run Staticcheck"
+run = "go tool staticcheck ./..."
+
+[tasks.lint]
+description = "Check formatting and run go vet and Staticcheck"
+depends = ["fmt-check", "vet", "staticcheck"]
+
+[tasks.vulncheck]
+description = "Check for reachable Go vulnerabilities"
+run = "go tool govulncheck ./..."
+
+[tasks.check]
+description = "Run lint and race tests"
+depends = ["lint", "test-race"]
+
+[tasks.build]
+description = "Build the CLI to bin/commitfence"
+run = ["mkdir -p bin", "go build -o bin/commitfence ./cmd/commitfence"]

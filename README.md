@@ -25,8 +25,7 @@ on your `PATH`.
 
 ### Install with Go
 
-Use `go install` to install CommitFence. See [go.mod](go.mod) for the minimum Go
-version and preferred toolchain.
+Use `go install` to install CommitFence. See [go.mod](go.mod) for the minimum Go version.
 
 ```sh
 go install github.com/DLakomy/commitfence/cmd/commitfence@latest
@@ -42,8 +41,9 @@ cd commitfence
 go install ./cmd/commitfence
 ```
 
-To build a local binary, use `make build` or
-`go build -o bin/commitfence ./cmd/commitfence` from the checkout.
+To build a local binary from the checkout, use `mise run build` after setting up
+[mise](CONTRIBUTING.md#local-setup), or run
+`go build -o bin/commitfence ./cmd/commitfence` with your Go installation.
 
 ## Why Go?
 

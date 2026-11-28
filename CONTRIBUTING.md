@@ -6,15 +6,19 @@ and current limitations.
 
 ## Local setup
 
-Install Git, Make, and Go. See [go.mod](go.mod) for the minimum Go version and
-preferred toolchain. Clone the repository and run commands from its root:
+Install Git and [mise](https://mise.jdx.dev/installing-mise.html), then run the
+tests from the repository root.
 
 ```sh
-go mod download
-make test
-make build
-bin/commitfence --help
+mise run test
 ```
+
+Mise installs the Go version pinned in [mise.toml](mise.toml), and Go downloads
+dependencies as needed.
+
+The `go` commands below assume [mise is activated in your shell](https://mise.jdx.dev/shell-setup.html).
+Without activation, use [`mise run`](https://mise.jdx.dev/cli/run.html) for
+project tasks and prefix individual `go` commands with [`mise exec --`](https://mise.jdx.dev/cli/exec.html).
 
 Tests run in process and do not need a database, Oracle client, or a built
 CommitFence executable.
@@ -25,8 +29,8 @@ Keep each change focused on one behavior or problem. Preserve the boundary
 between `internal/analysis`, which returns structured reports, and `internal/cli`,
 which handles arguments, configuration, rendering, and exit status.
 
-Format changed Go files with `gofmt`. For a focused test run, use the relevant
-package and test name, for example:
+Format Go files with `mise run fmt`. For a focused test run, pass the package
+and test name to Go.
 
 ```sh
 go test ./internal/analysis -run TestCheckInputs
@@ -57,25 +61,26 @@ architecture or supported analysis behavior changes.
 Run the repository checks before submitting:
 
 ```sh
-make check
-make vulncheck
-make build
+mise run check
+mise run vulncheck
+mise run build
 git diff --check
 ```
 
-Individual targets are available while iterating:
+Use `mise tasks` to list available tasks and
+[`mise run <task>`](https://mise.jdx.dev/cli/run.html) to run one.
 
-| Target | Purpose |
+| Task | Purpose |
 | --- | --- |
-| `make test` | Run the full Go test suite. |
-| `make lint` | Check formatting and run `go vet` and Staticcheck. |
-| `make test-race` | Run tests with the race detector. |
-| `make vulncheck` | Check dependencies for known vulnerabilities. |
-| `make check` | Run lint and race tests. |
+| `test` | Run the full Go test suite. |
+| `lint` | Check formatting and run `go vet` and Staticcheck. |
+| `test-race` | Run tests with the race detector. |
+| `vulncheck` | Check dependencies for known vulnerabilities. |
+| `check` | Run lint and race tests. |
 
-Staticcheck and govulncheck are declared as tools in `go.mod`; the Make targets
-run them with `go tool`. To update a tool, use `go get -tool package@version`
-with its package path from the `tool` directive and the chosen version, then run
+Staticcheck and govulncheck are declared in `go.mod`. The mise tasks run them
+with `go tool`. To update one, use `go get -tool package@version` with the
+package path from the `tool` directive and the chosen version. Then run
 `go mod tidy` and the repository checks.
 
 The race detector requires a supported platform and C compiler. The vulnerability
