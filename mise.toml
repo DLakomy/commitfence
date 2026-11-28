@@ -75,13 +75,22 @@ set -eu
 target="${usage_target?}"
 output_dir="${usage_dir?}"
 go_version=$(go env GOVERSION)
+go_notices=".github/go-notices/$go_version.txt"
+if [ ! -f "$go_notices" ]; then
+    printf 'Missing Go notices for %s. Review the Go toolchain notices and add %s.\n' \
+        "$go_version" "$go_notices" >&2
+    exit 1
+fi
+go_root=$(go env GOROOT)
 mkdir -p -- "$output_dir"
 temp_dir=$(mktemp -d "$output_dir/.licenses.XXXXXX")
 trap 'rm -rf "$temp_dir"' EXIT
 
 {
     printf 'Go standard library (%s)\n\n' "$go_version"
-    cat "$GOROOT/LICENSE"
+    cat "$go_root/LICENSE"
+    printf '\n'
+    cat "$go_notices"
     printf '\n'
     GOOS="${target%_*}" GOARCH="${target#*_}" \
         go-licenses report ./cmd/commitfence \
