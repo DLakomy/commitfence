@@ -70,16 +70,6 @@ git diff --check
 Use `mise tasks` to list available tasks and
 [`mise run <task>`](https://mise.jdx.dev/cli/run.html) to run one.
 
-| Task | Purpose |
-| --- | --- |
-| `test` | Run the full Go test suite. |
-| `lint` | Check formatting and run `go vet` and Staticcheck. |
-| `test-race` | Run tests with the race detector. |
-| `vulncheck` | Check dependencies for known vulnerabilities. |
-| `licensecheck` | Check Go dependency licenses for all release targets. |
-| `licenses <target> <dir>` | Generate `THIRD_PARTY_LICENSES.txt` for a release target, for example `mise run licenses linux_amd64 bin`. |
-| `check` | Run lint, race tests, and the dependency license check. |
-
 Staticcheck and govulncheck are declared in `go.mod`. The mise tasks run them
 with `go tool`. To update one, use `go get -tool package@version` with the
 package path from the `tool` directive and the chosen version. Then run
