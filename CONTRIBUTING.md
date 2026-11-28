@@ -77,6 +77,7 @@ Use `mise tasks` to list available tasks and
 | `test-race` | Run tests with the race detector. |
 | `vulncheck` | Check dependencies for known vulnerabilities. |
 | `licensecheck` | Check Go dependency licenses for all release targets. |
+| `licenses <target> <dir>` | Generate `THIRD_PARTY_LICENSES.txt` for a release target, for example `mise run licenses linux_amd64 bin`. |
 | `check` | Run lint, race tests, and the dependency license check. |
 
 Staticcheck and govulncheck are declared in `go.mod`. The mise tasks run them

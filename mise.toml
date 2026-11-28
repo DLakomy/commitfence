@@ -60,3 +60,33 @@ depends = ["lint", "test-race", "licensecheck"]
 [tasks.build]
 description = "Build the CLI to bin/commitfence"
 run = ["mkdir -p bin", "go build -o bin/commitfence ./cmd/commitfence"]
+
+[tasks.licenses]
+description = "Generate THIRD_PARTY_LICENSES.txt for the CLI"
+tools = { "go:github.com/google/go-licenses/v2" = "2.0.1" }
+usage = '''
+arg "<target>" help="Release build target" {
+    choices "linux_amd64" "linux_arm64" "darwin_amd64" "darwin_arm64" "windows_amd64" "windows_arm64"
+}
+arg "<dir>" help="Output directory"
+'''
+run = '''
+set -eu
+target="${usage_target?}"
+output_dir="${usage_dir?}"
+go_version=$(go env GOVERSION)
+mkdir -p -- "$output_dir"
+temp_dir=$(mktemp -d "$output_dir/.licenses.XXXXXX")
+trap 'rm -rf "$temp_dir"' EXIT
+
+{
+    printf 'Go standard library (%s)\n\n' "$go_version"
+    cat "$GOROOT/LICENSE"
+    printf '\n'
+    GOOS="${target%_*}" GOARCH="${target#*_}" \
+        go-licenses report ./cmd/commitfence \
+            --ignore github.com/DLakomy/commitfence --template .github/licenses.tmpl
+} > "$temp_dir/THIRD_PARTY_LICENSES.txt"
+
+mv -- "$temp_dir/THIRD_PARTY_LICENSES.txt" "$output_dir/"
+'''
