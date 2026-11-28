@@ -1,6 +1,8 @@
-{{ range . -}}
-{{ .Name }} ({{ .Version }}, {{ .LicenseName }})
-
-{{ .LicenseText }}
+{{- range $index, $license := . }}
+{{- if $index }}
 
 {{ end -}}
+{{ $license.Name }} ({{ $license.Version }}, {{ $license.LicenseName }})
+
+{{ $license.LicenseText }}
+{{- end -}}
